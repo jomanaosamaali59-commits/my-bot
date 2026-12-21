@@ -1,17 +1,25 @@
-import os, random
+import os, random, json
 from telegram import Update, ReplyKeyboardMarkup, InlineKeyboardMarkup, InlineKeyboardButton
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
 TOKEN = os.getenv("BOT_TOKEN")
-QURAN = ["https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/36.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/67.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3"]
+QURAN = ["https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/36.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/67.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/18.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/55.mp3"]
 AZKAR = ["اللهم صل وسلم على نبينا محمد","سبحان الله وبحمده سبحان الله العظيم","استغفر الله العظيم واتوب اليه"]
+AD3YA = ["اللهم ارزقني راحة البال","اللهم اجبر قلبي جبرا يليق بعظمتك","يا رب حقق لي ما اتمناه","اللهم اني اسألك الجنة"]
+AZKAR_SABAH = ["اصبحنا واصبح الملك لله","اللهم بك اصبحنا وبك امسينا","اية الكرسي - الله لا اله الا هو الحي القيوم"]
+AZKAR_MASA = ["امسينا وامسى الملك لله","اللهم بك امسينا وبك اصبحنا","اية الكرسي - الله لا اله الا هو الحي القيوم"]
 SHE3R = ["تصدق اني من الدنيا برد دمي","عيناك ليال صيفية"]
 EQTBSAT = ["لا شيء اجمل من ان تكون بخير","روحي وما ملكت يداك فداه"]
+ANIME_PICS = ["https://picsum.photos/500/700?random=101","https://picsum.photos/500/700?random=102","https://picsum.photos/500/700?random=103","https://picsum.photos/500/700?random=104"]
+ANIME_QUOTES = ["لا تستسلم ابدا مهما كان الامر صعبا","القوة الحقيقية تأتي من حماية من تحبهم","سأصبح الهوكاجي يوما ما"]
+MASHHUR_PICS = ["https://picsum.photos/500/600?random=201","https://picsum.photos/500/600?random=202","https://picsum.photos/500/600?random=203"]
+MASHHUR_QUOTES = ["النجاح ليس صدفة، النجاح تعب","خليك دايما واثقة في نفسك","احلمي كبير واشتغلي اكتر"]
+GAMES_LIST = ["لعبة الاسئلة - دوسي لعبة","لعبة خمن الرقم - اختاري رقم من 1 لـ 10 وانا هخمن","لعبة حظك اليوم - دوسي حظك"]
 HEDRAT = ["https://picsum.photos/500/800?random=1","https://picsum.photos/500/800?random=2"]
 GADARIAT = ["كبرت يا امي واصبحت ابكي دون علمك","الحمدلله على كل حال"]
 AFT_BANAT = ["https://picsum.photos/500/500?random=11","https://picsum.photos/500/500?random=12"]
 AFT_AYAL = ["https://picsum.photos/400/500?random=14"]
 AFT_TATQIM = ["https://picsum.photos/500/500?random=16"]
-AFT_ANIME = ["https://picsum.photos/500/500?random=18"]
+AFT_ANIME = ["https://picsum.photos/500/500?random=18","https://picsum.photos/500/500?random=19"]
 AFT_FANANIN = ["https://picsum.photos/500/500?random=20"]
 AFT_KPOP = ["https://picsum.photos/500/500?random=21"]
 QIF_KPOP = ["https://picsum.photos/400/400?random=30"]
@@ -28,62 +36,5 @@ KOTOB = ["https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pd
 THREAD = ["https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf"]
 QASAS = ["https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf"]
 AFLAM = ["فيلم البحث عن السعادة - فيلم حلو اوي","فيلم انترستيلر - من اجمل الافلام"]
-DATA = {"قرآن":QURAN,"اذكار":AZKAR,"شعر":SHE3R,"اقتباسات":EQTBSAT,"كتب":KOTOB,"ثريد":THREAD,"هيدرات":HEDRAT,"جداريات":GADARIAT,"اغاني":AGHANI,"اطربني":ATRBNE,"افلام":AFLAM,"قصص":QASAS,"ايدت":EDIT,"ميمز":MEMES,"افتارات بنات":AFT_BANAT,"افتارات عيال":AFT_AYAL,"افتارات تطقيم":AFT_TATQIM,"افتارات انمي":AFT_ANIME,"افتارات فنانين":AFT_FANANIN,"افتارات كيبوب":AFT_KPOP,"قيفات كيبوب":QIF_KPOP,"قيفات اطفال":QIF_ATFAL,"قيفات رومانسيه":QIF_ROM,"قيفات كوكسال":QIF_KOXAL,"قيفات عيال":QIF_AYAL,"قيفات بنات":QIF_BANAT}
-last_cat = {}
-user_page = {}
-def main_kb():
-    return ReplyKeyboardMarkup([["الختمه"],["قرآن","اذكار"],["شعر","اقتباسات"],["قسم الافتارات","قسم القيفات"],["ثريد","كتب"],["جداريات","هيدرات"],["اطربني","اغاني"],["قصص","افلام"],["ميمز","ايدت"]], resize_keyboard=True)
-def change_kb():
-    return InlineKeyboardMarkup([[InlineKeyboardButton("تغيير", callback_data="change")]])
-def qif_kb():
-    return ReplyKeyboardMarkup([["قيفات كيبوب","قيفات اطفال"],["قيفات رومانسيه","قيفات كوكسال"],["قيفات عيال","قيفات بنات"],["الرجوع"]], resize_keyboard=True)
-def aft_kb():
-    return ReplyKeyboardMarkup([["افتارات عيال","افتارات بنات"],["افتارات تطقيم","افتارات فنانين"],["افتارات كيبوب","افتارات انمي"],["الرجوع"]], resize_keyboard=True)
-async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    await update.message.reply_text("صلى على النبي", reply_markup=main_kb())
-async def send_cat(update, cat, chat_id=None):
-    chat_id = chat_id or update.message.chat.id
-    last_cat[chat_id] = cat
-    item = random.choice(DATA[cat])
-    if cat in ["قرآن","اغاني","اطربني"]:
-        await update.effective_message.reply_voice(voice=item, caption="اضغط الزر لتغيير", reply_markup=change_kb())
-    elif cat in ["كتب","ثريد","قصص"]:
-        await update.effective_message.reply_document(document=item, caption="اضغط الزر لتغيير", reply_markup=change_kb())
-    elif cat in ["هيدرات","ايدت","ميمز","افتارات بنات","افتارات عيال","افتارات تطقيم","افتارات انمي","افتارات فنانين","افتارات كيبوب","قيفات كيبوب","قيفات اطفال","قيفات رومانسيه","قيفات كوكسال","قيفات عيال","قيفات بنات"]:
-        await update.effective_message.reply_photo(photo=item, caption="اضغط الزر لتغيير", reply_markup=change_kb())
-    else:
-        await update.effective_message.reply_text(item, reply_markup=change_kb())
-async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    t = update.message.text
-    if t == "الختمه":
-        await update.message.reply_text("الختمه - اختر احدى الازرار", reply_markup=ReplyKeyboardMarkup([["البدء من جديد","استئناف الختمه"],["الرجوع"]], resize_keyboard=True))
-    elif t == "البدء من جديد":
-        user_page[update.message.chat.id] = 1
-        await update.message.reply_photo(photo="https://cdn.islamic.network/quran/images/1.png", caption="صفحة 1 من 604")
-    elif t == "استئناف الختمه":
-        p = user_page.get(update.message.chat.id, 1)
-        await update.message.reply_photo(photo=f"https://cdn.islamic.network/quran/images/{p}.png", caption=f"صفحة {p} من 604")
-    elif t == "قسم القيفات":
-        await update.message.reply_text("قسم القيفات - اختار ماتريده من القيفات", reply_markup=qif_kb())
-    elif t == "قسم الافتارات":
-        await update.message.reply_text("قسم الافتارات - اختار ماتريده من الافتارات", reply_markup=aft_kb())
-    elif t == "الرجوع":
-        await update.message.reply_text("الرجوع - اختار ماتريده من الازرار", reply_markup=main_kb())
-    elif t in DATA:
-        await send_cat(update, t)
-    else:
-        await update.message.reply_text("اختار من الازرار", reply_markup=main_kb())
-async def on_change(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    q = update.callback_query
-    await q.answer()
-    cat = last_cat.get(q.message.chat.id, "قرآن")
-    await send_cat(update, cat, q.message.chat.id)
-def main():
-    app = Application.builder().token(TOKEN).build()
-    app.add_handler(CommandHandler("start", start))
-    app.add_handler(CallbackQueryHandler(on_change, pattern="^change$"))
-    app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle))
-    app.run_polling()
-if __name__ == "__main__":
-    main()
-    
+QUESTIONS = [{"q":"ما هي اول سورة نزلت في القرآن؟","a":"العلق","opts":["الفاتحة","العلق","البقرة"]},{"q":"كم عدد سور القرآن؟","a":"114","opts":["110","114","120"]},{"q":"من هو اول نبي؟","a":"ادم","opts":["نوح","ادم","ابراهيم"]},{"q":"ما هو انمي ناروتو؟ البطل اسمه ايه؟","a":"ناروتو","opts":["لوفي","ناروتو","غوكو"]}]
+DATA = {"📖 قرآن":QURAN,"🤲
