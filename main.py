@@ -4,8 +4,9 @@ from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQu
 TOKEN = os.getenv("BOT_TOKEN")
 DEV_NAME = ". ⤷𓏺𓏺𝐉𝐞𝐬𝐬𝐢𝐞"
 DEV_USER = "@Aa_JUST_Me"
-DEV_BIO = "❣️صلاتك اولا ثم اطلب من الله ماشئت"
+DEV_BIO = "❣️صلاتك اولا ثم اطلب من الله ما شئت"
 DEV_PHOTO = "https://picsum.photos/600/800?random=99"
+DEV_CHANNEL = "https://t.me/JenoBoot"
 QURAN = ["https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/2.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/18.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/36.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/55.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/67.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/78.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/113.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/114.mp3"]
 AZKAR = ["اللهم صل وسلم على نبينا محمد","سبحان الله وبحمده سبحان الله العظيم","استغفر الله العظيم واتوب اليه"]
 AD3YA = ["اللهم ارزقني راحة البال","اللهم اجبر قلبي جبرا يليق بعظمتك","يا رب حقق لي ما اتمناه","اللهم اني اسألك الجنة"]
