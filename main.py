@@ -2,8 +2,8 @@ import os, random, json
 from telegram import Update, ReplyKeyboardMarkup, InlineKeyboardMarkup, InlineKeyboardButton
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
 TOKEN = os.getenv("BOT_TOKEN")
-DEV_NAME = "جومانة"
-DEV_USER = "@jomanaosamaali59"
+DEV_NAME = ". ⤷𓏺𓏺𝐉𝐞𝐬𝐬𝐢𝐞"
+DEV_USER = "@@Aa_JUST_Me"
 QURAN = ["https://cdn.islamic.network/quran/audio/128/ar.alafasy/1.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/36.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/67.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/112.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/18.mp3","https://cdn.islamic.network/quran/audio/128/ar.alafasy/55.mp3"]
 AZKAR = ["اللهم صل وسلم على نبينا محمد","سبحان الله وبحمده سبحان الله العظيم","استغفر الله العظيم واتوب اليه"]
 AD3YA = ["اللهم ارزقني راحة البال","اللهم اجبر قلبي جبرا يليق بعظمتك","يا رب حقق لي ما اتمناه","اللهم اني اسألك الجنة"]
