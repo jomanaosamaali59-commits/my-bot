@@ -258,7 +258,7 @@ def clean_button_text(text: str) -> str:
 
 async def handle_category(update: Update, ctx: ContextTypes.DEFAULT_TYPE, category: str):
     uid = update.effective_user.id
-    user_state[uid] = {"category": category, "results": []}
+    user_state[uid] = {"category": category, "results": [], "waiting": True}
     prompts = {
         "غنيه": "🎵 اكتب اسم الأغنية 👇", "انمي": "🌸 اكتب اسم الأنمي 👇",
         "متحركه": "🎞️ اكتب اسم الفيديو/المقطع 👇", "صوره": "🖼️ اكتب وصف الصورة 👇",
@@ -275,8 +275,7 @@ async def handle_query(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     uid = update.effective_user.id
     query = update.message.text.strip()
     state = user_state.get(uid)
-    # التعديل هنا: لو مفيش قسم مختار، البوت يسكت خالص ومايقولش اختر قسم
-    if not state:
+    if not state or not state.get("waiting"):
         return
     category = state["category"]
     msg = await update.message.reply_text("⏳ جاري البحث...")
@@ -292,6 +291,7 @@ async def handle_query(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await msg.edit_text(f"❌ مفيش نتائج في قسم *{category}*.\nجرّب كلمة تانية.", parse_mode=ParseMode.MARKDOWN)
         return
     state["results"] = items[:10]
+    state["waiting"] = False
     lines = [f"🔎 *نتائج {category}* (أول 5):\n"]
     inline_rows = []
     for i, it in enumerate(state["results"][:5], 1):
@@ -313,9 +313,9 @@ async def handle_callback(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     if data == "new_search":
         state = user_state.get(uid)
         if state:
+            state["waiting"] = True
             await query.message.reply_text(f"🔎 ابعت كلمة بحث جديدة لقسم *{state[ category ]}*:", parse_mode=ParseMode.MARKDOWN, reply_markup=build_cancel_keyboard())
         else:
-            # يسكت بدل ما يقول اختر قسم أول
             await query.message.reply_text("🏠 القائمة الرئيسية 👇", reply_markup=build_main_keyboard(uid))
         return
     if data.startswith("dl:"):
@@ -466,8 +466,6 @@ async def do_ban(update: Update, ctx: ContextTypes.DEFAULT_TYPE, target_str: str
 
 async def do_unban(update: Update, ctx: ContextTypes.DEFAULT_TYPE, target_str: str):
     target_str = target_str.strip()
-    if not target_str not in DB["banned"]:
-        pass
     if target_str not in DB["banned"]:
         await update.message.reply_text("⚠️ ده مش محظور.")
         return
@@ -502,7 +500,6 @@ async def router(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         return
     register_user(user)
 
-    # رفع / تنزيل ادمن في الجروب - لازم تردي على رسالة الشخص
     if text in ("رفع ادمن", "تنزيل ادمن"):
         if not is_admin(uid):
             await update.message.reply_text("⛔ دي للمطور / أدمن الجروب بس!")
@@ -547,7 +544,6 @@ async def router(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
         await handle_category(update, ctx, cleaned)
         return
 
-    # في الجروب: لو مفيش قسم مختار، يسكت خالص ومايقولش اختر قسم
     if is_group and uid not in user_state:
         return
 
