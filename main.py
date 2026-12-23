@@ -408,13 +408,7 @@ async def handle_query(update: Update, ctx: ContextTypes.DEFAULT_TYPE):
     query = update.message.text.strip()
 
     state = user_state.get(uid)
-    if not state:
-        await update.message.reply_text(
-            "👇 اختر قسم من القائمة الأول.",
-            reply_markup=build_main_keyboard(uid),
-        )
-        return
-
+    
     category = state["category"]
     msg = await update.message.reply_text("⏳ جاري البحث...")
 
