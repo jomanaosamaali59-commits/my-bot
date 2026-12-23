@@ -18,6 +18,7 @@ from telegram import (
     Update,
     ReplyKeyboardMarkup,
     KeyboardButton,
+ReplyKeyboardRemove,
     InlineKeyboardMarkup,
     InlineKeyboardButton,
 )
@@ -161,47 +162,15 @@ CATEGORY_TEXTS = set(EMOJIS.keys())
 
 
 def build_main_keyboard(uid: int | None = None) -> ReplyKeyboardMarkup:
-    keyboard = []
-    for row in MENU_ROWS:
-        rev = list(reversed(row))
-        buttons = [
-            KeyboardButton(f"{EMOJIS.get(t,   )} {t}".strip())
-            for t in rev
-        ]
-        keyboard.append(buttons)
-
-    # زرار لوحة المطور يظهر للأدمن بس
-    if uid is not None and is_admin(uid):
-        keyboard.append([KeyboardButton("🛠️ لوحة المطور")])
-
-    return ReplyKeyboardMarkup(
-        keyboard=keyboard,
-        resize_keyboard=True,
-        is_persistent=True,
-        input_field_placeholder="اختر من القائمة...",
-    )
+        return ReplyKeyboardRemove()
 
 
 def build_cancel_keyboard() -> ReplyKeyboardMarkup:
-    return ReplyKeyboardMarkup(
-        [[KeyboardButton("❌ إلغاء")]],
-        resize_keyboard=True,
-        input_field_placeholder="اكتب اللي عايزه...",
-    )
+        return ReplyKeyboardRemove()
 
 
 def build_admin_keyboard() -> ReplyKeyboardMarkup:
-    return ReplyKeyboardMarkup(
-        [
-            [KeyboardButton("📊 إحصائيات"), KeyboardButton("👥 المستخدمين")],
-            [KeyboardButton("📢 إذاعة"), KeyboardButton("🚫 حظر/فك حظر")],
-            [KeyboardButton("🔍 فحص API"), KeyboardButton("🧹 مسح الكاش")],
-            [KeyboardButton("⬅️ رجوع للقائمة")],
-        ],
-        resize_keyboard=True,
-        is_persistent=True,
-        input_field_placeholder="اختر عملية...",
-    )
+        return ReplyKeyboardRemove()
 
 
 # ============================================================
